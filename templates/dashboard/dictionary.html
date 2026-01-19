@@ -12,30 +12,42 @@
     <div class="content-section p-0 mt-5">
             {% if input %}
         <div class="custom-header">
-            <h2>{{input}}</h2>
-            <h6>{{phonetics}}</h6>
-            <audio id="player" src="{{audio}}"></audio>
-            <div>
-            <a onclick="document.getElementById('player').play()"><i class='fa fa-volume-up fa-2x'></i></a>
-            </div>
+            <h2>{{ input }}</h2>
+            {% if phonetics %}<h6>{{ phonetics }}</h6>{% endif %}
+            {% if audio %}
+                <audio id="player" src="{{ audio }}"></audio>
+                <div>
+                    <button type="button" class="btn btn-link p-0" aria-label="Play pronunciation" onclick="document.getElementById('player').play()"><i class='fa fa-volume-up fa-2x'></i></button>
+                </div>
+            {% endif %}
         </div>
         
     
         <hr class="p-0 m-0">
 
-        <p class="float-left">
-            <h4>Definition: {{definition}}</h4>
-            <h4>Example: {{example}}</h4>
-        </p>
-        Synonyms:
-        {% for x in synonyms %}
-            {{x}}
-        {% endfor %}
+        <div class="float-left text-start">
+            <h4>Definition</h4>
+            <p>{{ definition }}</p>
+            <h4>Example</h4>
+            <p>{{ example }}</p>
+        </div>
+
+        {% if synonyms %}
+            <div class="mt-3 text-start">
+                <h5>Synonyms</h5>
+                <ul>
+                {% for x in synonyms %}
+                    <li>{{ x }}</li>
+                {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
         <hr>
 
     </div>
-    {% else %}
-    <h2>Sorry, API request limit exceeded</h2>
+    {% elif request.method == 'POST' %}
+    <h2>No results found — try another word</h2>
     {% endif %}
 </section>
 {% endblock content %}
