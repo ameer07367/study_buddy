@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-u%o*t$m#4rj=(98v%t__%b#i)#@xod5&^y^x*&i1d8x%5d*@s!
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -130,4 +130,3 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 STATIC_URL = '/static/'
 STATICFILES_DIRS=[BASE_DIR,"static"]
 LOGIN_REDIRECT_URL = '/home'
-

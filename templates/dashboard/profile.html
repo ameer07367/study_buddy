@@ -27,21 +27,18 @@
                         <a href="">
                             <div class="form-check">
                                 {% if v.is_finished == True%}
-                                
-                                
-                               
-                                <input class="form-check-input" type="checkbox" value="" checked>
+                                <input class="form-check-input" type="checkbox" id="profile-todo-{{ forloop.counter }}" value="" checked>
                                 {% else %}
-                                <input class="form-check-input" type="checkbox" value="">
+                                <input class="form-check-input" type="checkbox" id="profile-todo-{{ forloop.counter }}" value="">
                                 {% endif %}
-                                <label class="form-check-label text-light" for="flexCheckDefault">
+                                <label class="form-check-label text-light" for="profile-todo-{{ forloop.counter }}">
                                     Mark as Completed
                                 </label>
                             </div>
                         </a>
                     </td>
 
-                    <td><a href="{% url 'delete-todo' v.id %}"><i class="fa fa-trash fa-2x"></i></a></td>
+                    <td><a href="{% url 'delete_todo' v.id %}"><i class="fa fa-trash fa-2x"></i></a></td>
                 </tr>
                 {% endfor %}
             </tbody>
@@ -84,15 +81,12 @@
                     <td>
                         <a href="#">
                             <div class="form-check">
-                                {% if m.is_finished == True %}
-                                
-                                
-                               
-                                <input class="form-check-input" type="checkbox" value="" checked>
+                                {% if l.is_finished == True %}
+                                <input class="form-check-input" type="checkbox" id="profile-homework-{{ forloop.counter }}" value="" checked>
                                 {% else %}
-                                <input class="form-check-input" type="checkbox" value="">
+                                <input class="form-check-input" type="checkbox" id="profile-homework-{{ forloop.counter }}" value="">
                                 {% endif %}
-                                <label class="form-check-label text-light" for="flexCheckDefault">
+                                <label class="form-check-label text-light" for="profile-homework-{{ forloop.counter }}">
                                     Mark as Completed
                                 </label>
                             </div>
